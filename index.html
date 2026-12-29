@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pörssisähkölampun väri-simulaattori</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Pörssisähkölampun väri-simulaattori</h1>
+      <p class="subtitle">Simuloi sähkön hinnan vaikutusta älylampun väriin ja hehkuun</p>
+    </header>
+
+    <section class="bulb-stage" aria-live="polite">
+      <div class="bulb-wrapper">
+        <div id="bulb" class="bulb" role="img" aria-label="Älylampun väri">
+          <div class="bulb-filament"></div>
+        </div>
+        <div class="bulb-base"></div>
+      </div>
+
+      <div class="status-card">
+        <p id="status-text" class="status-text">Halpa sähkö – hyvä hetki lämmittää/ladata</p>
+        <div class="color-codes">
+          <span class="code-badge" id="hex-code">#22C55E</span>
+          <span class="code-badge" id="rgb-code">RGB(34, 197, 94)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-card">
+      <div class="control-group">
+        <div class="label-row">
+          <label for="price-slider">Simuloitu sähkön hinta</label>
+          <div class="number-input-wrap">
+            <input
+              type="number"
+              id="price-input"
+              min="-5"
+              max="50"
+              step="0.1"
+              value="3.5"
+              aria-label="Simuloitu sähkön hinta sentteinä per kilowattitunti"
+            >
+            <span class="unit">snt/kWh</span>
+          </div>
+        </div>
+        <input
+          type="range"
+          id="price-slider"
+          min="-5"
+          max="50"
+          step="0.1"
+          value="3.5"
+        >
+        <div class="range-marks">
+          <span>-5 snt</span>
+          <span>0 snt</span>
+          <span>25 snt</span>
+          <span>50 snt</span>
+        </div>
+      </div>
+
+      <div class="thresholds-grid">
+        <div class="threshold-box">
+          <label for="low-threshold">
+            <span class="dot dot-green"></span>
+            Alempi raja (vihreä &lt; raja)
+          </label>
+          <div class="number-input-wrap">
+            <input
+              type="number"
+              id="low-threshold"
+              min="-5"
+              max="50"
+              step="0.1"
+              value="5.0"
+            >
+            <span class="unit">snt/kWh</span>
+          </div>
+        </div>
+
+        <div class="threshold-box">
+          <label for="high-threshold">
+            <span class="dot dot-red"></span>
+            Ylempi raja (punainen &gt; raja)
+          </label>
+          <div class="number-input-wrap">
+            <input
+              type="number"
+              id="high-threshold"
+              min="-5"
+              max="50"
+              step="0.1"
+              value="15.0"
+            >
+            <span class="unit">snt/kWh</span>
+          </div>
+        </div>
+      </div>
+
+      <p id="threshold-warning" class="warning-text" hidden>
+        Huom: Alemman rajan tulee olla pienempi tai yhtä suuri kuin ylemmän rajan.
+      </p>
+    </section>
+  </main>
+
+  <script src="src/app.js"></script>
+</body>
+</html>

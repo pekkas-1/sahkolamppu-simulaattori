@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editorit ja IDE:t
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ympäristömuuttujat ja salaisuudet
+.env
+.env.local
+.env.*.local
+
+# Lokit ja väliaikaistiedostot
+*.log
+tmp/
